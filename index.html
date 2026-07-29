@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>İyi ki Doğdun</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:black;
+}
+
+#video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    cursor:pointer;
+}
+
+#bitis{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    color:white;
+    font-size:50px;
+    font-family:Arial;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<video id="video" autoplay muted playsinline></video>
+
+
+<audio id="bgMusic" loop>
+    <source src="Theres A Cat Licking Your Birthday Cake.mp3" type="audio/mpeg">
+</audio>
+
+
+<div id="bitis">
+❤️ İyi ki Doğdun ❤️
+</div>
+
+
+<script>
+
+
+const video = document.getElementById("video");
+const muzik = document.getElementById("bgMusic");
+
+
+document.addEventListener("click", function(){
+
+    muzik.play();
+
+}, {once:true});
+
+
+
+const videolar = [
+
+"video1.mp4",
+"video2.mp4",
+"video3.mp4",
+"video4.mp4",
+"video5.mp4",
+"video6.mp4",
+"video7.mp4",
+"video8.mp4",
+"video9.mp4",
+"video10.mp4",
+"video11.mp4",
+"video12.mp4",
+"video13.mp4",
+"video14.mp4",
+"video15.mp4"
+
+];
+
+
+let sira = 0;
+
+
+video.src = videolar[sira];
+
+
+video.addEventListener("click", function(){
+
+
+    sira++;
+
+
+    if(sira >= videolar.length){
+
+        video.style.display="none";
+
+        document.getElementById("bitis").style.display="flex";
+
+        return;
+
+    }
+
+
+    video.src = videolar[sira];
+
+    video.play();
+
+
+});
+
+
+</script>
+
+
+</body>
+</html>
